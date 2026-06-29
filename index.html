@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="instagramLogin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="LoginController as vm">
+  <main class="page">
+    <section class="promo-column">
+      <div class="promo-content">
+        <div class="ig-logo" aria-label="Instagram">
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <defs>
+              <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFDC80"/>
+                <stop offset="25%" stop-color="#FCAF45"/>
+                <stop offset="50%" stop-color="#F77737"/>
+                <stop offset="75%" stop-color="#F56040"/>
+                <stop offset="100%" stop-color="#C13584"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#igGrad)"/>
+            <circle cx="24" cy="24" r="10" fill="none" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="24" cy="24" r="4" fill="#fff"/>
+            <circle cx="35" cy="13" r="2.5" fill="#fff"/>
+          </svg>
+        </div>
+
+        <h1 class="promo-heading">
+          See everyday moments from your <span class="gradient-text">close friends.</span>
+        </h1>
+
+        <div class="photo-collage" aria-hidden="true">
+          <div class="collage-card card-left">
+            <div class="collage-photo photo-1"></div>
+          </div>
+          <div class="collage-card card-center">
+            <div class="collage-photo photo-2"></div>
+            <div class="collage-badge close-friends">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path fill="#fff" d="M12 2l2.09 6.26L20 9.27l-5 3.64L16.18 20 12 16.77 7.82 20 9 12.91l-5-3.64 5.91-.91L12 2z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="collage-card card-right">
+            <div class="collage-photo photo-3"></div>
+          </div>
+          <div class="floating-heart">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path fill="#ed4956" d="M16.792 3.904A4.989 4.989 0 0 0 12 2.5a4.989 4.989 0 0 0-4.792 1.404A6.015 6.015 0 0 0 2.5 9.374c0 3.314 2.977 6.417 7.086 10.054a42.3 42.3 0 0 0 2.414 1.84 1 1 0 0 0 1.132 0 42.3 42.3 0 0 0 2.414-1.84C21.023 15.79 24 12.687 24 9.374a6.015 6.015 0 0 0-4.708-5.47z"/>
+            </svg>
+          </div>
+          <div class="floating-avatar avatar-1"></div>
+          <div class="floating-avatar avatar-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-column">
+      <div class="login-content">
+        <h2 class="login-title">Log into Instagram</h2>
+
+        <form name="loginForm" class="login-form" ng-submit="vm.login()" novalidate>
+          <div class="float-field" ng-class="{ 'is-active': vm.usernameFocus || vm.username, 'has-error': loginForm.username.$touched && loginForm.username.$invalid }">
+            <label for="username">Mobile number, username or email</label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              ng-model="vm.username"
+              autocomplete="username"
+              required
+              ng-focus="vm.usernameFocus = true"
+              ng-blur="vm.usernameFocus = false"
+            >
+          </div>
+
+          <div class="float-field" ng-class="{ 'is-active': vm.passwordFocus || vm.password, 'has-error': loginForm.password.$touched && loginForm.password.$invalid }">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              ng-model="vm.password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+              ng-focus="vm.passwordFocus = true"
+              ng-blur="vm.passwordFocus = false"
+            >
+          </div>
+
+          <p class="error-msg" ng-show="vm.errorMessage">{{ vm.errorMessage }}</p>
+          <p class="success-msg" ng-show="vm.successMessage">{{ vm.successMessage }}</p>
+
+          <button
+            type="submit"
+            class="btn-login"
+            ng-class="{ 'btn-login--active': loginForm.$valid && !vm.isLoading }"
+            ng-disabled="loginForm.$invalid || vm.isLoading"
+          >
+            <span ng-hide="vm.isLoading">Log in</span>
+            <span ng-show="vm.isLoading" class="spinner"></span>
+          </button>
+        </form>
+
+        <a href="#" class="forgot-link" ng-click="vm.forgotPassword($event)">Forgot password?</a>
+
+        <button type="button" class="btn-outline btn-facebook" ng-click="vm.loginWithFacebook()">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#fff" d="M16.5 8.5h-2.25V7.25c0-.69.56-1.25 1.25-1.25H16V3.5h-2.25c-2.07 0-3.75 1.68-3.75 3.75V8.5H8.5v2.75h1.5V20h2.75v-8.75H15l.5-2.75z"/>
+          </svg>
+          Log in with Facebook
+        </button>
+
+        <button type="button" class="btn-outline btn-signup" ng-click="vm.createAccount()">
+          Create new account
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
